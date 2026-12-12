@@ -1,0 +1,6 @@
+test_case_name,username,password,expected_message
+Invalid_user,testuser,Will,Login credentials incorrect
+Invalid_password,Will,testpassword,Login credentials incorrect
+Empty_credentials,,,Missing required field
+
+
