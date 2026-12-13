@@ -3,10 +3,20 @@ import { test } from "playwright-bdd";
 
 test.describe('SuiteCRM login', () => {
 
-  test('Log in with valid credentials', async ({ Given, When, Then, page }) => { 
-    await Given('I am on the SuiteCRM login page', null, { page }); 
-    await When('I enter the username "will" and password "will" and click login button', null, { page }); 
-    await Then('I should see the Home page', null, { page }); 
+  test.describe('SuiteCRM Login - <test_case_name>', () => {
+
+    test('SuiteCRM Login - invalid_user', async ({ Given, When, Then, page }) => { 
+      await Given('I am on the SuiteCRM login page', null, { page }); 
+      await When('I log in for test case "invalid_user"', null, { page }); 
+      await Then('I should see the expected outcome for "invalid_user"', null, { page }); 
+    });
+
+    test('SuiteCRM Login - valid_user', async ({ Given, When, Then, page }) => { 
+      await Given('I am on the SuiteCRM login page', null, { page }); 
+      await When('I log in for test case "valid_user"', null, { page }); 
+      await Then('I should see the expected outcome for "valid_user"', null, { page }); 
+    });
+
   });
 
 });
@@ -20,5 +30,6 @@ test.use({
 });
 
 const bddFileData = [ // bdd-data-start
-  {"pwTestLine":6,"pickleLine":3,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":4,"keywordType":"Context","textWithKeyword":"Given I am on the SuiteCRM login page","stepMatchArguments":[]},{"pwStepLine":8,"gherkinStepLine":5,"keywordType":"Action","textWithKeyword":"When I enter the username \"will\" and password \"will\" and click login button","stepMatchArguments":[{"group":{"start":21,"value":"\"will\"","children":[{"start":22,"value":"will","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":41,"value":"\"will\"","children":[{"start":42,"value":"will","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":9,"gherkinStepLine":6,"keywordType":"Outcome","textWithKeyword":"Then I should see the Home page","stepMatchArguments":[]}]},
+  {"pwTestLine":8,"pickleLine":17,"tags":[],"steps":[{"pwStepLine":9,"gherkinStepLine":9,"keywordType":"Context","textWithKeyword":"Given I am on the SuiteCRM login page","stepMatchArguments":[]},{"pwStepLine":10,"gherkinStepLine":10,"keywordType":"Action","textWithKeyword":"When I log in for test case \"invalid_user\"","stepMatchArguments":[{"group":{"start":23,"value":"\"invalid_user\"","children":[{"start":24,"value":"invalid_user","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":11,"gherkinStepLine":11,"keywordType":"Outcome","textWithKeyword":"Then I should see the expected outcome for \"invalid_user\"","stepMatchArguments":[{"group":{"start":38,"value":"\"invalid_user\"","children":[{"start":39,"value":"invalid_user","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
+  {"pwTestLine":14,"pickleLine":20,"tags":[],"steps":[{"pwStepLine":15,"gherkinStepLine":9,"keywordType":"Context","textWithKeyword":"Given I am on the SuiteCRM login page","stepMatchArguments":[]},{"pwStepLine":16,"gherkinStepLine":10,"keywordType":"Action","textWithKeyword":"When I log in for test case \"valid_user\"","stepMatchArguments":[{"group":{"start":23,"value":"\"valid_user\"","children":[{"start":24,"value":"valid_user","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":17,"gherkinStepLine":11,"keywordType":"Outcome","textWithKeyword":"Then I should see the expected outcome for \"valid_user\"","stepMatchArguments":[{"group":{"start":38,"value":"\"valid_user\"","children":[{"start":39,"value":"valid_user","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
 ]; // bdd-data-end

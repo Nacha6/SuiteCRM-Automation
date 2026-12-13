@@ -5,8 +5,10 @@ import { defineBddConfig,cucumberReporter } from 'playwright-bdd';
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
- //import dotenv from 'dotenv';
+ import dotenv from 'dotenv';
  import path from 'path';
+ 
+ dotenv.config(); // Loads TEST_DATA_DIR from .env;
  //dotenv.config({ path: path.resolve(__dirname, '.env') });
  const testDir = defineBddConfig({
     features: ['features/**.feature'],
@@ -43,17 +45,17 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
-    },
+    }
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
 
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'] },
+    // },
 
     /* Test against mobile viewports. */
     // {
