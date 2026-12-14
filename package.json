@@ -14,5 +14,9 @@
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "playwright-bdd": "^9.2.1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "winston": "^3.19.0"
   }
 }
