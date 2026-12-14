@@ -2,7 +2,7 @@ Feature: SuiteCRM login
 
 	Scenario: Log in with valid credentials
 		Given the user is on SuiteCRM login page
-		When the user attemps login with valid username and password from env file and click login button
+		When the user attempts login with valid username and password from env file and click login button
 		Then the user should see the Home page
 
 

@@ -10,7 +10,7 @@ export function readCSV(filePath) {
     });
 }
 
-const csvPath = path.resolve(process.cwd(), 'test-data/invalidLogin.csv');
+const csvPath = path.resolve(process.cwd(), 'testdata/invalidLogin.csv');
 
 // Get a particular test case from invalidLogin CSV
 export function getLoginTestData(testCaseName) {
