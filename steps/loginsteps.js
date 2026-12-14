@@ -46,28 +46,6 @@ Then('the user should see the Home page', async ({page}) => {
 });
 
 
-// When('the user attempts login with invalid username and password from csv file and click login button', async ({page}) => {
-
-//     const csvPath = path.join(__dirname, '../test-data/invalidLogin.csv');
-
-//     const loginData = readCSV(csvPath);
-//     const loginpage = new Login(page);
-
-//     for (const data of loginData) {
-       
-//         await loginpage.launchApp();
-
-//         await loginpage.loginStandard(data.username, data.password);
-
-//         await loginpage.errorMessage.waitFor({ state: 'visible' });
-//     }
-// });
-
-// Then('the user should see the error message', async ({page}) => {
-//    const loginpage = new Login(page);
-//     await expect(loginpage.errorMessage).toBeVisible();
-// });
-
 When(
     'the user attempts login with invalid credentials from csv file for {string} and click login button',
     async ({ page }, testCaseName) => {
@@ -122,3 +100,4 @@ Then(
         );
     }
 );
+
