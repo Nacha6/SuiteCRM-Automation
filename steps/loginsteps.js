@@ -36,7 +36,7 @@ Given('the user is on SuiteCRM login page', async ({page}) => {
 
 When('the user attemps login with valid username and password from env file and click login button', async ({page}) => {
 const loginpage = new Login(page);
-await loginpage.loginStandard(process.env.SUITECRM_USERNAME, process.env.SUITECRM_PASSWORD);
+await loginpage.loginStandard(process.env.CRM_USERNAME, process.env.CRM_PASSWORD);
 });
 
 Then('the user should see the Home page', async ({page}) => {

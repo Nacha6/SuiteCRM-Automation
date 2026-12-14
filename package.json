@@ -4,12 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-  "test:ci": "bddgen && playwright test --workers=1",
-  "bddgen": "bddgen",
-  "test": "npx bddgen && npx playwright test",
-  "test:headed": "npx bddgen && npx playwright test --headed"
-},
-
+    "test:ci": "bddgen && playwright test --workers=1",
+    "bddgen": "bddgen",
+    "test": "npx bddgen && npx playwright test",
+    "test:headed": "npx bddgen && npx playwright test --headed"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -21,6 +20,7 @@
   },
   "dependencies": {
     "csv-parse": "^7.0.3",
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "winston": "^3.19.0"
   }
 }
