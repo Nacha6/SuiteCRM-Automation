@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import logger from '../logger/logger.js';
 export class Login {
 
 
@@ -15,16 +16,18 @@ export class Login {
   }
 
   async launchApp() {
-    await this.page.goto('/');
-    //await this.page.goto(process.env.BASE_URL);
+    logger.info('Launching SuiteCRM Application');
+     await this.page.goto(process.env.BASE_URL);
   }
   
 
   async loginStandard(username,password)
    {
+    logger.info('Entering Username and Password');
     await this.usernametxt.fill(username);
     await this.passwordtxt.fill(password);
     await this.loginBtn.click();
+    logger.info('Login button clicked successfully');
   }
 
   async verifyErrorMessage(expectedMessage) {
@@ -49,6 +52,7 @@ export class Login {
    await expect(this.page).toHaveURL('https://suite8demo.suiteondemand.com/#/home');
    //await expect(this.page).toHaveURL(process.env.HOMEPAGE_URL);
    await expect(this.btnDashboard).toBeVisible();
+   logger.info('Landing on Home Page');
   }
   
 }
