@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+const logger = require('../logger/logger.js');
 export class Login {
 
 
@@ -7,36 +8,54 @@ export class Login {
     this.usernametxt = page.getByRole('textbox', { name: 'Username' });
     this.passwordtxt = page.getByRole('textbox', { name: 'Password' });
     this.btnDashboard = page.locator('iframe').contentFrame().getByRole('link', { name: 'SUITECRM DASHBOARD' });
-  
-    
-   // await expect(page.locator('iframe').contentFrame().getByRole('link', { name: 'SUITECRM DASHBOARD' })).toBeVisible();
     this.loginBtn = page.getByRole('button', { name: 'Log In' });
+    this.errorMessage = page.getByText('Login credentials incorrect,');
   }
 
   async launchApp() {
-    await this.page.goto('https://suite8demo.suiteondemand.com/');
-  }
-  
-
-  async loginStandard(username, password) {
-    await this.usernametxt.fill(username)
-    await this.passwordtxt.fill(password)
-    await this.loginBtn.click()
+    logger.info('Launching SuiteCRM Application');
+    // await this.page.goto('/');
+    await this.page.goto(process.env.BASE_URL);
   }
 
 
-  async verifyHomepageHeader()
-  {
-    
-   await expect(this.page).toHaveURL('https://suite8demo.suiteondemand.com/#/home');
-   await expect(this.btnDashboard).toBeVisible();
-   
-    
-    
-  }
-  /*async loginError() {
-    await this.usernametxt.fill('locked_out_user')
-    await this.passwordtxt.fill('secret_sauce')
-    await this.loginBtn.click()
+  /*async loginStandard(username,password)
+   {
+    logger.info('Entering Username and Password');
+    await this.usernametxt.fill(username);
+    await this.passwordtxt.fill(password);
+    await this.loginBtn.click();
+    logger.info('Login button clicked successfully');
   }*/
+
+
+  async loginStandard() {
+    logger.info('Entering Username and Password');
+    await this.usernametxt.fill(process.env.CRM_USERNAME);
+
+    await this.passwordtxt.fill(process.env.CRM_PASSWORD);
+    await this.loginBtn.click();
+    logger.info('Login button clicked successfully');
+    await this.page.waitForTimeout(3000);
+  }
+
+  async verifyHomepageHeader() {
+    logger.info('Landing on Home Page');
+    await expect(this.page).toHaveURL('https://suite8demo.suiteondemand.com/#/home');
+    //await expect(this.page).toHaveURL(process.env.HOMEPAGE_URL);
+    await expect(this.btnDashboard).toBeVisible();
+
+
+
+  }
+  async verifyErrorMessage(expectedMessage) {
+
+        const errorMessage = this.page.getByText(
+            expectedMessage,
+            { exact: false }
+        );
+
+        await expect(errorMessage).toBeVisible();
+    }
+
 }
