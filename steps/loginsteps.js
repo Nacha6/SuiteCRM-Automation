@@ -1,32 +1,31 @@
-<<<<<<< Updated upstream
-=======
 import { Login } from '../pom/Login.js';
 import path from 'path';
 import dotenv from 'dotenv';
 import { createBdd } from 'playwright-bdd';
 import { readCSV } from '../utils/csvReader.js';
+import { getLoginTestData } from '../utils/csvReader.js';
 
 dotenv.config();
 
 const { Given, When, Then } = createBdd();
 
-const csvPath = path.resolve(process.cwd(), 'test-data/invalidLogin.csv');
+// const csvPath = path.resolve(process.cwd(), 'test-data/invalidLogin.csv');
 
-// Get a particular test case from invalidLogin CSV
-function getLoginTestData(testCaseName) {
+// // Get a particular test case from invalidLogin CSV
+// function getLoginTestData(testCaseName) {
 
-    const loginData = readCSV(csvPath);
+//     const loginData = readCSV(csvPath);
 
-    const selectedData = loginData.find(
-        data => data.test_case_name === testCaseName
-    );
+//     const selectedData = loginData.find(
+//         data => data.test_case_name === testCaseName
+//     );
 
-    if (!selectedData) {
-        throw new Error(`Test case "${testCaseName}" not found in CSV file`);
-    }
+//     if (!selectedData) {
+//         throw new Error(`Test case "${testCaseName}" not found in CSV file`);
+//     }
 
-    return selectedData;
-}
+//     return selectedData;
+// }
 
 
 Given('the user is on SuiteCRM login page', async ({page}) => {
@@ -123,4 +122,3 @@ Then(
         );
     }
 );
->>>>>>> Stashed changes

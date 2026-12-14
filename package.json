@@ -3,15 +3,13 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-<<<<<<< Updated upstream
-  "scripts": {  "test:ci": "bddgen && playwright test --workers=1" },
-=======
   "scripts": {
-    "bddgen": "bddgen",
-    "test": "npx bddgen && npx playwright test",
-    "test:headed": "npx bddgen && npx playwright test --headed"
-  },
->>>>>>> Stashed changes
+  "test:ci": "bddgen && playwright test --workers=1",
+  "bddgen": "bddgen",
+  "test": "npx bddgen && npx playwright test",
+  "test:headed": "npx bddgen && npx playwright test --headed"
+},
+
   "keywords": [],
   "author": "",
   "license": "ISC",

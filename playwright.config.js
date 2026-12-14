@@ -28,15 +28,12 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-<<<<<<< Updated upstream
   reporter: 'html',
-=======
-    //reporter: [cucumberReporter('html', { outputFile: 'cucumber-report/index.html' })],
-    reporter: [
-  ['list'],
-  cucumberReporter('html', { outputFile: 'cucumber-report/index.html' })
-],
->>>>>>> Stashed changes
+  //reporter: [cucumberReporter('html', { outputFile: 'cucumber-report/index.html' })],
+  //   reporter: [
+  // ['list'],
+  // cucumberReporter('html', { outputFile: 'cucumber-report/index.html' })
+
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */

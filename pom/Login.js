@@ -1,5 +1,3 @@
-<<<<<<< Updated upstream
-=======
 import { test, expect } from '@playwright/test';
 export class Login {
 
@@ -54,4 +52,4 @@ export class Login {
   }
   
 }
->>>>>>> Stashed changes
+

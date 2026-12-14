@@ -10,3 +10,21 @@ export function readCSV(filePath) {
     });
 }
 
+const csvPath = path.resolve(process.cwd(), 'test-data/invalidLogin.csv');
+
+// Get a particular test case from invalidLogin CSV
+export function getLoginTestData(testCaseName) {
+
+    const loginData = readCSV(csvPath);
+
+    const selectedData = loginData.find(
+        data => data.test_case_name === testCaseName
+    );
+
+    if (!selectedData) {
+        throw new Error(`Test case "${testCaseName}" not found in CSV file`);
+    }
+
+    return selectedData;
+}
+

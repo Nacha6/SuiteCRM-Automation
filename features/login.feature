@@ -1,5 +1,3 @@
-<<<<<<< Updated upstream
-=======
 Feature: SuiteCRM login
 
 	Scenario: Log in with valid credentials
@@ -17,4 +15,4 @@ Feature: SuiteCRM login
             | Invalid_user      |
             | Invalid_password  |
             | Empty_credentials |
->>>>>>> Stashed changes
+
