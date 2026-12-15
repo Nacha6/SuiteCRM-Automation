@@ -4,18 +4,22 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test:ci": "bddgen && playwright test --workers=1"
+    "test:ci": "bddgen && playwright test --workers=1",
+    "bddgen": "bddgen",
+    "test": "npx bddgen && npx playwright test",
+    "test:headed": "npx bddgen && npx playwright test --headed"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.11",
     "playwright-bdd": "^9.2.1"
   },
   "dependencies": {
+    "csv-parse": "^7.0.3",
     "dotenv": "^18.0.10",
     "winston": "^3.19.0"
   }

@@ -1,4 +1,4 @@
-/*import fs from 'fs';
+import fs from 'fs';
 import path from 'path';
 import { parse } from 'csv-parse/sync';
 
@@ -8,11 +8,12 @@ export function readCSV(filePath) {
         skip_empty_lines: true,
         trim: true
     });
-}*/
-/*const csvPath = path.resolve(process.cwd(), 'test-data/invalidLogin.csv');
+}
+
+const csvPath = path.resolve(process.cwd(), 'testdata/invalidLogin.csv');
 
 // Get a particular test case from invalidLogin CSV
-function getLoginTestData(testCaseName) {
+export function getLoginTestData(testCaseName) {
 
     const loginData = readCSV(csvPath);
 
@@ -21,8 +22,9 @@ function getLoginTestData(testCaseName) {
     );
 
     if (!selectedData) {
-        throw new Error(Test case "${testCaseName}" not found in CSV file);
+        throw new Error(`Test case "${testCaseName}" not found in CSV file`);
     }
 
     return selectedData;
-}*/
+}
+
