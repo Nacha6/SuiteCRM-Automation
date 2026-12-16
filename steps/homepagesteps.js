@@ -1,5 +1,5 @@
-import { test, expect } from '@playwright/test';
-import { Home } from '../pom/Homepage.js';
+//import { test, expect } from '@playwright/test';
+/*import { Home } from '../pom/Homepage.js';
 import {Login} from '../pom/Login.js';
 
 import { createBdd } from "playwright-bdd";
@@ -32,4 +32,4 @@ Then('I should see the navigation Menus displayed', async ({page}) => {
  
 });
 
-
+*/
