@@ -1,6 +1,6 @@
-#Feature: Home page
+Feature: Home page
 
-#Scenario: Verify Headers
-		#Given I am on the SuiteCRM home page
-		#When I view the homepage dashboard 
-	    #Then I should see the navigation Menus displayed
+	Scenario: Verify Headers
+		Given user is on the SuiteCRM home page
+		When user views the homepage dashboard
+		Then user should see the navigation Menus displayed

@@ -10,11 +10,12 @@ export function readCSV(filePath) {
     });
 }
 
-const csvPath = path.resolve(process.cwd(), 'testdata/invalidLogin.csv');
-
-// Get a particular test case from invalidLogin CSV
-export function getLoginTestData(testCaseName) {
-
+const testDataDir = path.resolve(process.cwd(), process.env.TEST_DATA_DIR || './testdata');
+// Get a particular test case from CSV test data 
+//export function getLoginTestData(testCaseName) {
+export function getCSVTestData(csvFileName, testCaseName) {
+    //const csvPath = path.resolve(process.cwd(), 'testdata/invalidLogin.csv');
+    const csvPath = path.join(testDataDir, csvFileName);
     const loginData = readCSV(csvPath);
 
     const selectedData = loginData.find(
