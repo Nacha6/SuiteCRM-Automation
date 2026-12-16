@@ -3,18 +3,30 @@ import { test } from "playwright-bdd";
 
 test.describe('SuiteCRM login', () => {
 
-  test.describe('SuiteCRM Login - <test_case_name>', () => {
+  test('Log in with valid credentials', async ({ Given, When, Then, page }) => { 
+    await Given('the user is on SuiteCRM login page', null, { page }); 
+    await When('the user attempts login with valid username and password from env file and click login button', null, { page }); 
+    await Then('the user should see the Home page', null, { page }); 
+  });
 
-    test('SuiteCRM Login - invalid_user', async ({ Given, When, Then, page }) => { 
-      await Given('I am on the SuiteCRM login page', null, { page }); 
-      await When('I log in for test case "invalid_user"', null, { page }); 
-      await Then('I should see the expected outcome for "invalid_user"', null, { page }); 
+  test.describe('Log in with invalid credentials', () => {
+
+    test('Example #1', async ({ Given, When, Then, page }) => { 
+      await Given('the user is on SuiteCRM login page', null, { page }); 
+      await When('the user attempts login with invalid credentials from csv file for "Invalid_user" and click login button', null, { page }); 
+      await Then('the user should see the expected error message for "Invalid_user"', null, { page }); 
     });
 
-    test('SuiteCRM Login - valid_user', async ({ Given, When, Then, page }) => { 
-      await Given('I am on the SuiteCRM login page', null, { page }); 
-      await When('I log in for test case "valid_user"', null, { page }); 
-      await Then('I should see the expected outcome for "valid_user"', null, { page }); 
+    test('Example #2', async ({ Given, When, Then, page }) => { 
+      await Given('the user is on SuiteCRM login page', null, { page }); 
+      await When('the user attempts login with invalid credentials from csv file for "Invalid_password" and click login button', null, { page }); 
+      await Then('the user should see the expected error message for "Invalid_password"', null, { page }); 
+    });
+
+    test('Example #3', async ({ Given, When, Then, page }) => { 
+      await Given('the user is on SuiteCRM login page', null, { page }); 
+      await When('the user attempts login with invalid credentials from csv file for "Empty_credentials" and click login button', null, { page }); 
+      await Then('the user should see the expected error message for "Empty_credentials"', null, { page }); 
     });
 
   });
@@ -30,6 +42,8 @@ test.use({
 });
 
 const bddFileData = [ // bdd-data-start
-  {"pwTestLine":8,"pickleLine":17,"tags":[],"steps":[{"pwStepLine":9,"gherkinStepLine":9,"keywordType":"Context","textWithKeyword":"Given I am on the SuiteCRM login page","stepMatchArguments":[]},{"pwStepLine":10,"gherkinStepLine":10,"keywordType":"Action","textWithKeyword":"When I log in for test case \"invalid_user\"","stepMatchArguments":[{"group":{"start":23,"value":"\"invalid_user\"","children":[{"start":24,"value":"invalid_user","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":11,"gherkinStepLine":11,"keywordType":"Outcome","textWithKeyword":"Then I should see the expected outcome for \"invalid_user\"","stepMatchArguments":[{"group":{"start":38,"value":"\"invalid_user\"","children":[{"start":39,"value":"invalid_user","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
-  {"pwTestLine":14,"pickleLine":20,"tags":[],"steps":[{"pwStepLine":15,"gherkinStepLine":9,"keywordType":"Context","textWithKeyword":"Given I am on the SuiteCRM login page","stepMatchArguments":[]},{"pwStepLine":16,"gherkinStepLine":10,"keywordType":"Action","textWithKeyword":"When I log in for test case \"valid_user\"","stepMatchArguments":[{"group":{"start":23,"value":"\"valid_user\"","children":[{"start":24,"value":"valid_user","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":17,"gherkinStepLine":11,"keywordType":"Outcome","textWithKeyword":"Then I should see the expected outcome for \"valid_user\"","stepMatchArguments":[{"group":{"start":38,"value":"\"valid_user\"","children":[{"start":39,"value":"valid_user","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
+  {"pwTestLine":6,"pickleLine":3,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":4,"keywordType":"Context","textWithKeyword":"Given the user is on SuiteCRM login page","stepMatchArguments":[]},{"pwStepLine":8,"gherkinStepLine":5,"keywordType":"Action","textWithKeyword":"When the user attempts login with valid username and password from env file and click login button","stepMatchArguments":[]},{"pwStepLine":9,"gherkinStepLine":6,"keywordType":"Outcome","textWithKeyword":"Then the user should see the Home page","stepMatchArguments":[]}]},
+  {"pwTestLine":14,"pickleLine":15,"tags":[],"steps":[{"pwStepLine":15,"gherkinStepLine":10,"keywordType":"Context","textWithKeyword":"Given the user is on SuiteCRM login page","stepMatchArguments":[]},{"pwStepLine":16,"gherkinStepLine":11,"keywordType":"Action","textWithKeyword":"When the user attempts login with invalid credentials from csv file for \"Invalid_user\" and click login button","stepMatchArguments":[{"group":{"start":67,"value":"\"Invalid_user\"","children":[{"start":68,"value":"Invalid_user","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":17,"gherkinStepLine":12,"keywordType":"Outcome","textWithKeyword":"Then the user should see the expected error message for \"Invalid_user\"","stepMatchArguments":[{"group":{"start":51,"value":"\"Invalid_user\"","children":[{"start":52,"value":"Invalid_user","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
+  {"pwTestLine":20,"pickleLine":16,"tags":[],"steps":[{"pwStepLine":21,"gherkinStepLine":10,"keywordType":"Context","textWithKeyword":"Given the user is on SuiteCRM login page","stepMatchArguments":[]},{"pwStepLine":22,"gherkinStepLine":11,"keywordType":"Action","textWithKeyword":"When the user attempts login with invalid credentials from csv file for \"Invalid_password\" and click login button","stepMatchArguments":[{"group":{"start":67,"value":"\"Invalid_password\"","children":[{"start":68,"value":"Invalid_password","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":23,"gherkinStepLine":12,"keywordType":"Outcome","textWithKeyword":"Then the user should see the expected error message for \"Invalid_password\"","stepMatchArguments":[{"group":{"start":51,"value":"\"Invalid_password\"","children":[{"start":52,"value":"Invalid_password","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
+  {"pwTestLine":26,"pickleLine":17,"tags":[],"steps":[{"pwStepLine":27,"gherkinStepLine":10,"keywordType":"Context","textWithKeyword":"Given the user is on SuiteCRM login page","stepMatchArguments":[]},{"pwStepLine":28,"gherkinStepLine":11,"keywordType":"Action","textWithKeyword":"When the user attempts login with invalid credentials from csv file for \"Empty_credentials\" and click login button","stepMatchArguments":[{"group":{"start":67,"value":"\"Empty_credentials\"","children":[{"start":68,"value":"Empty_credentials","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":29,"gherkinStepLine":12,"keywordType":"Outcome","textWithKeyword":"Then the user should see the expected error message for \"Empty_credentials\"","stepMatchArguments":[{"group":{"start":51,"value":"\"Empty_credentials\"","children":[{"start":52,"value":"Empty_credentials","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
 ]; // bdd-data-end

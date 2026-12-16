@@ -1,20 +1,18 @@
 Feature: SuiteCRM login
 
-  #Scenario: Log in with valid credentials
-  #Given I am on the SuiteCRM login page
-  #When I enter the username "will" and password "will" and click login button
-  #Then I should see the Home page
+	Scenario: Log in with valid credentials
+		Given the user is on SuiteCRM login page
+		When the user attempts login with valid username and password from env file and click login button
+		Then the user should see the Home page
 
-  Scenario Outline: SuiteCRM Login - <test_case_name>
-    Given I am on the SuiteCRM login page
-    When I log in for test case "<test_case_name>"
-    Then I should see the expected outcome for "<test_case_name>"
 
-    Examples:
+    Scenario Outline: Log in with invalid credentials
+        Given the user is on SuiteCRM login page
+        When the user attempts login with invalid credentials from csv file for "<test_case_name>" and click login button
+        Then the user should see the expected error message for "<test_case_name>"
+        Examples:
+            | test_case_name    |
+            | Invalid_user      |
+            | Invalid_password  |
+            | Empty_credentials |
 
-     
-      | test_case_name   |
-      | invalid_user     |
-      #| invalid_password |
-      #| empty_fields |
-      | valid_user       |
