@@ -9,12 +9,12 @@ export class Login {
     this.passwordtxt = page.getByRole('textbox', { name: 'Password' });
     this.btnDashboard = page.locator('iframe').contentFrame().getByRole('link', { name: 'SUITECRM DASHBOARD' });
     this.loginBtn = page.getByRole('button', { name: 'Log In' });
-     this.errorMessage = page.getByText('Login credentials incorrect,');
-     this.emptyUsername = page.getByText('Missing required field').first();
-     this.emptyPassword = page.getByText('Missing required field').nth(1);  
+    this.errorMessage = page.getByText('Login credentials incorrect,');
+    this.emptyUsername = page.getByText('Missing required field').first();
+    this.emptyPassword = page.getByText('Missing required field').nth(1);
 
 
-  
+
   }
 
   async launchApp() {
@@ -37,12 +37,12 @@ export class Login {
   }*/
 
 
-  async loginStandard(username,password) {
+  async loginStandard(username, password) {
     logger.info('Entering Username and Password');
     //await this.usernametxt.fill(process.env.CRM_USERNAME);
     await this.usernametxt.fill(username);
 
-   // await this.passwordtxt.fill(process.env.CRM_PASSWORD);
+    // await this.passwordtxt.fill(process.env.CRM_PASSWORD);
     await this.passwordtxt.fill(password);
     await this.loginBtn.click();
     logger.info('Login button clicked successfully');
@@ -51,20 +51,20 @@ export class Login {
 
   async verifyErrorMessage(expectedMessage) {
 
-        const errorMessage = this.page.getByText(
-            expectedMessage,
-            { exact: false }
-        );
+    const errorMessage = this.page.getByText(
+      expectedMessage,
+      { exact: false }
+    );
 
-        await expect(errorMessage).toBeVisible();
-    }
+    await expect(errorMessage).toBeVisible();
+  }
 
-    async verifyEmptyCredentialsErrors(expectedMessage) {
+  async verifyEmptyCredentialsErrors(expectedMessage) {
 
     await expect(this.emptyUsername).toHaveText(expectedMessage);
 
     await expect(this.emptyPassword).toHaveText(expectedMessage);
-    }
+  }
 
   async verifyHomepageHeader() {
     logger.info('Landing on Home Page');
@@ -75,7 +75,7 @@ export class Login {
 
 
   }
- 
+
 
 }
 
