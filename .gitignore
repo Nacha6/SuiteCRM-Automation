@@ -7,9 +7,5 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 /.features-gen/features/
-<<<<<<< HEAD
 logs/*.log
 /cucumber-report/
-=======
-logs/*.log
->>>>>>> 7bfd19d26f80ea17546e15826d06fe21d52f7a1b
