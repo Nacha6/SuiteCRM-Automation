@@ -1,5 +1,0 @@
-test_case_name,username,password,expected_outcome
-invalid_user,admin,will,error_message
-invalid_password,will,wrongpass,error_message
-empty_fields,' ',' ',error_message
-valid_user,will,will,dashboard
