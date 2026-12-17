@@ -28,11 +28,16 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-    reporter: [cucumberReporter('html', { outputFile: 'cucumber-report/index.html' })],
+  reporter: 'html',
+  //reporter: [cucumberReporter('html', { outputFile: 'cucumber-report/index.html' })],
+  //   reporter: [
+  // ['list'],
+  // cucumberReporter('html', { outputFile: 'cucumber-report/index.html' })
+
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-     baseURL: process.env.BASE_URL,
+    baseURL: process.env.BASE_URL,
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
@@ -45,6 +50,17 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
 
+<<<<<<< HEAD
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
+
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'] },
+    // },
+=======
     //{
      // name: 'firefox',
      // use: { ...devices['Desktop Firefox'] },
@@ -54,6 +70,7 @@ export default defineConfig({
      // name: 'webkit',
      // use: { ...devices['Desktop Safari'] },
     //},
+>>>>>>> 7bfd19d26f80ea17546e15826d06fe21d52f7a1b
 
     /* Test against mobile viewports. */
     // {
