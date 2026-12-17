@@ -80,7 +80,6 @@ Then(
 
         } else {
 
-            // EXISTING: Verify invalid username/password error
             await loginpage.verifyErrorMessage(
                 selectedData.expected_message
             );
