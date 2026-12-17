@@ -48,19 +48,8 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
-    },
+    }
 
-<<<<<<< HEAD
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
-
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
-=======
     //{
      // name: 'firefox',
      // use: { ...devices['Desktop Firefox'] },
@@ -70,7 +59,6 @@ export default defineConfig({
      // name: 'webkit',
      // use: { ...devices['Desktop Safari'] },
     //},
->>>>>>> 7bfd19d26f80ea17546e15826d06fe21d52f7a1b
 
     /* Test against mobile viewports. */
     // {

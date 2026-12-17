@@ -1,3 +1,4 @@
+
 Feature: SuiteCRM login
 
 	Scenario: Log in with valid credentials

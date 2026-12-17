@@ -4,12 +4,14 @@ import { Login } from '../pom/Login.js';
 
 import { createBdd } from "playwright-bdd";
 const { Given, When, Then } = createBdd();
-
+//let homepage ;
 
 Given('user is on the SuiteCRM home page', async ({ page }) => {
   const login = new Login(page);
   await login.launchApp();
-  await login.loginStandard(process.env.CRM_USERNAME, process.env.CRM_PASSWORD);
+  //await login.loginStandard(process.env.USERNAME,process.env.PASSWORD);
+  await login.loginStandard("will", "will"); // use valid credentials
+  // use valid credentials
   await login.verifyHomepageHeader();
 
   const homepage = new Home(page);
