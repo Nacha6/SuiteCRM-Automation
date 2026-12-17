@@ -15,4 +15,3 @@ Feature: SuiteCRM login
             | Invalid_user      |
             | Invalid_password  |
             | Empty_credentials |
-

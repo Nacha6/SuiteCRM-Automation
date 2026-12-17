@@ -8,7 +8,7 @@ export class Home {
         // Navigation menus
         this.accounts = page.locator('a').filter({ hasText: /^Accounts$/ });
         this.opportunities = page.locator('a').filter({ hasText: /^Opportunities$/ });
-      
+
 
         //SuiteCRM Dashboard
 
