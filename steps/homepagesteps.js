@@ -21,7 +21,8 @@ Given('user is on the SuiteCRM home page', async ({page }) => {
   const login = new Login(page);
   const homepage = new Home(page);
   await login.launchApp();
-  await login.loginStandard("will", "will"); // use valid credentials
+  //await login.loginStandard("will", "will"); // use valid credentials
+  await login.loginStandard(process.env.CRM_USERNAME,process.env.CRM_PASSWORD);
   await login.verifyHomepageHeader();
 
 });

@@ -16,6 +16,6 @@ When('user selects Create Lead from the Leads menu', async ({page}) => {
 
 Then('user should land on the create lead page', async ({page}) => {
   const leadsPage = new Lead(page);
-  leadsPage.verifyCreateLeadPageNavigation();
-  leadsPage.verifyPageTitile();
+ await leadsPage.verifyCreateLeadPageNavigation();
+ await leadsPage.verifyPageTitile();
 });
