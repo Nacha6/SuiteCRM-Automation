@@ -17,6 +17,14 @@ Given('I am on the SuiteCRM home page', async ({ page }) => {
   const homepage = new Home(page);
 });
 
+Given('user is on the SuiteCRM home page', async ({page }) => {
+  const login = new Login(page);
+  const homepage = new Home(page);
+  await login.launchApp();
+  await login.loginStandard("will", "will"); // use valid credentials
+  await login.verifyHomepageHeader();
+
+});
 
 
 When('I view the homepage dashboard', async ({ page }) => {

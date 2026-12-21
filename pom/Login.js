@@ -68,8 +68,12 @@ export class Login {
 
   async verifyHomepageHeader() {
     logger.info('Landing on Home Page');
-    await expect(this.page).toHaveURL('https://suite8demo.suiteondemand.com/#/home');
-    //await expect(this.page).toHaveURL(process.env.HOMEPAGE_URL);
+    //await expect(this.page).toHaveURL('https://suite8demo.suiteondemand.com/#/home');
+
+     // Wait for SuiteCRM's Angular router to update the URL to home page
+        await this.page.waitForURL(process.env.HOMEPAGE_URL, { waitUntil: 'commit' });
+        await expect(this.page).toHaveURL(process.env.HOMEPAGE_URL);
+
     await expect(this.btnDashboard).toBeVisible();
 
 
