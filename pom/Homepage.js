@@ -32,10 +32,37 @@ export class Home {
         await expect(this.opportunities).toBeVisible();
         logger.info('Navigation Menus are visible');
     }
+   
 
+async clickCases() {
+    logger.info('Clicking More menu');
 
+    await this.page.getByText('More', { exact: true }).click();
 
+    logger.info('Clicking Cases menu');
+
+    const casesMenu = this.page.getByRole('link', {
+        name: 'Cases',
+        exact: true
+    });
+
+    await expect(casesMenu).toBeVisible();
+    await casesMenu.click();
+
+    // Wait until Cases page loads
+    await this.page.waitForURL('**/#/cases**');
+
+    // Wait for Cases page title
+    await expect(
+        this.page.getByText('CASES', { exact: true })
+    ).toBeVisible({ timeout: 30000 });
+
+    logger.info('Cases page loaded successfully');
 }
+}
+   
+
+
 
 
 

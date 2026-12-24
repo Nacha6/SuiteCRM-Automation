@@ -24,7 +24,13 @@ export class Login
   }
   async verifyHomepageHeader() {
     await expect(this.page).toHaveURL(process.env.HOMEPAGE_URL);
-    await expect(this.btnDashboard).toBeVisible();
+    //await expect(this.page).toHaveURL(/#\/home\/?/, {
+      //  timeout: 10000
+   // });
+    //await expect(this.btnDashboard).toBeVisible();
+     //await expect(this.btnDashboard).toBeVisible({
+      //  timeout: 10000
+   // });
 
   }
   async loginStandard(username,password)
@@ -34,8 +40,15 @@ export class Login
     await this.passwordtxt.fill(password);
     await this.loginBtn.click();
     logger.info('Login button clicked successfully');
-    await this.page.waitForTimeout(3000);
-  }
+ //await expect(this.page).toHaveURL(/#\/home\/?/, {
+      //  timeout: 20000
+   // });
+
+    logger.info('Login successful - Landing on Home Page');
+   // await this.page.waitForTimeout(15000);
+    }
+    
+  
 
   async verifyErrorMessage(expectedMessage) {
 

@@ -1,6 +1,12 @@
 Feature: Home page
 
-	Scenario: Verify Headers
-		Given I am on the SuiteCRM home page
-		When I view the homepage dashboard
-		Then I should see the navigation Menus displayed
+	Scenario Outline: Verify HomePage Elements
+		Given user is on the SuiteCRM home page
+		When user views the homepage dashboard from csv file for "<test_case_name>"
+		Then user should see the homepage elements displayed for "<test_case_name>"
+		 Examples:
+            | test_case_name    |
+            | Verify_Navigation_Menus     |
+			| Verify_SuiteCRM_Dashboard   |
+            | Verify_Homepage_Actions     |
+            

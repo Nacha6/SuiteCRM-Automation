@@ -18,6 +18,14 @@ import { defineBddConfig,cucumberReporter } from 'playwright-bdd';
  */
 export default defineConfig({
   testDir,
+
+
+   timeout: 60000, // 60 seconds for each test
+
+    expect: {
+        timeout: 15000 // 15 seconds for assertions
+    },
+
   //testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,

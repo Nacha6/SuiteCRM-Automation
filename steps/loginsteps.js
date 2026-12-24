@@ -5,7 +5,7 @@ import { createBdd } from 'playwright-bdd';
 
 import { readCSV } from '../utils/csvReader.js';
 
-
+const logger = require('../logger/logger.js');
 import { getCSVTestData } from '../utils/csvReader.js';
 
 
@@ -41,11 +41,11 @@ When(
         // const selectedData = getLoginTestData(testCaseName);
         const selectedData = getCSVTestData('invalidLogin.csv', testCaseName);
 
-        console.log('-----------------------------------');
-        console.log(`Test Case Name: ${selectedData.test_case_name}`);
-        console.log(`Username: ${selectedData.username}`);
-        console.log(`Expected Message: ${selectedData.expected_message}`);
-        console.log('-----------------------------------');
+        logger.info('-----------------------------------');
+        logger.info(`Test Case Name: ${selectedData.test_case_name}`);
+        logger.info(`Username: ${selectedData.username}`);
+        logger.info(`Expected Message: ${selectedData.expected_message}`);
+        logger.info('-----------------------------------');
 
         const loginpage = new Login(page);
 
@@ -65,7 +65,7 @@ Then(
 
         const selectedData = getCSVTestData('invalidLogin.csv', testCaseName);
 
-        console.log(
+        logger.info(
             `[${selectedData.test_case_name}] Verifying error message: ${selectedData.expected_message}`
         );
 
@@ -86,7 +86,7 @@ Then(
         }
 
         // NEW: Log successful verification
-        console.log(
+        logger.info(
             `[${testCaseName}] Expected error message verified successfully`
         );
     }

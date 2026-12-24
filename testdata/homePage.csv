@@ -1,0 +1,6 @@
+test_case_name,expected_message
+Verify_Navigation_Menus,Accounts
+Verify_Navigation_Menus,Opportunities
+Verify_SuiteCRM_Dashboard,SUITECRM DASHBOARD
+Verify_Homepage_Actions,ACTIONS
+
