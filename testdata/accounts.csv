@@ -1,0 +1,9 @@
+test_case_name,account_name,website,phone,description,expected_message
+Create_Account_Mandatory,Test Account 001,,,,
+Create_Account_All_Fields,Test Account 002,test.com,1234567890,Automation account,
+Empty_Account_Name,,,,,Missing required field: Name
+Search_Account,Test Account 001,,,,
+Search_Invalid_Account,NonExisting Account,,,,
+Open_Account,Test Account 001,,,,
+Edit_Account_Name,Test Updated Account 001,,,,
+Edit_Account_Details,Test Updated Account 002,updated-test.com,9876543210,Updated automation account,
