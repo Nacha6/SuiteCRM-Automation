@@ -1,5 +1,5 @@
 
-Feature: Accounts
+Feature: List Accounts
 
 Background:
 Given user is on the SuiteCRM home page

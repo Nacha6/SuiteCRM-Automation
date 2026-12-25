@@ -66,3 +66,50 @@ Then('user should see new account created and user lands on the account overview
         );
     }
 );
+
+// Search Account
+When('the user searches for an account using {string} from the test data file',
+    async ({ page }, testCaseName) => {
+
+        const accountsPage = new AccountsPage(page);
+
+        accountData = getCSVTestData('accounts.csv', testCaseName);
+
+        await accountsPage.searchAccount(accountData.account_name);
+    }
+);
+
+Then('the matching account should be displayed in the search results',
+    async ({ page }) => {
+        const accountsPage = new AccountsPage(page);
+        await accountsPage.verifyAccountSearchResult(
+            accountData.account_name
+        );
+    }
+);
+
+Then('no matching account should be displayed in the search results',
+    async ({ page }) => {
+        const accountsPage = new AccountsPage(page);
+        await accountsPage.verifyNoAccountSearchResult(
+            accountData.account_name
+        );
+    }
+);
+
+//Open Account
+When('user opens the account using {string} from the test data file', async ({ page }, testCaseName) => {
+
+    const accountData = getCSVTestData('accounts.csv', testCaseName);
+    const accountsPage = new AccountsPage(page);
+    await accountsPage.searchAccount(accountData.account_name);
+    await accountsPage.verifyAccountSearchResult(accountData.account_name);
+    await accountsPage.openAccountDetails(accountData.account_name);
+});
+
+Then('account overview page should be displayed with correct account details for {string}', async ({ page }, testCaseName) => {
+
+    const accountData = getCSVTestData('accounts.csv', testCaseName);
+    const accountsPage = new AccountsPage(page);
+    await accountsPage.verifyAccountOverview(accountData.account_name);
+});

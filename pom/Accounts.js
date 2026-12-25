@@ -90,5 +90,57 @@ export class AccountsPage {
 
         logger.info(`Account Name '${accountName}' is displayed`);
         }
+        
+    async searchAccount(accountName) {
+    const searchBox = this.page.getByRole('textbox', {
+        name: 'Search'
+    });
+
+    await searchBox.fill(accountName);
+    await searchBox.press('Enter');
+    logger.info('Searck button is clicked');
     }
+
+    async verifyAccountSearchResult(accountName) {
+    const accountLink = this.page
+        .locator('iframe')
+        .contentFrame()
+        .getByRole('link', {
+            name: accountName,
+            exact: true
+        });
+
+    await expect(accountLink.first()).toBeVisible();
+
+    logger.info(`Searched Account "${accountName}" is listed`);
+    }
+
+    async verifyNoAccountSearchResult(accountName) {
+    const accountLink = this.page
+        .locator('iframe')
+        .contentFrame()
+        .getByRole('link', {
+            name: accountName,
+            exact: true
+        });
+
+    await expect(accountLink).toHaveCount(0);
+
+    logger.info(`No matching account found for "${accountName}"`);
+    }
+
+    //Open Account
+    async openAccountDetails(accountName) {
+
+        const accountLink = this.page
+            .frameLocator('iframe')
+            .getByRole('link', {
+                name: accountName,
+                exact: true
+            }).first();
+
+        await expect(accountLink).toBeVisible();
+        await accountLink.click();
+    }
+}
 
